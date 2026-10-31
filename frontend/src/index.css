@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  .dark body { @apply bg-slate-900 text-slate-100; }
+  :focus-visible { outline: 2px solid #2B3FD6; outline-offset: 2px; }
+}
+
+@layer components {
+  .field { @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-ink/40 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30; }
+  .dark .field { @apply bg-slate-800 border-slate-600 text-slate-100; }
+  .btn { @apply rounded-md border border-line bg-white px-3 py-1.5 text-sm hover:bg-brand-soft disabled:opacity-50; }
+  .dark .btn { @apply bg-slate-800 border-slate-600 hover:bg-slate-700; }
+  .btn-primary { @apply rounded-md bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50; }
+  .card { @apply rounded-lg border border-line bg-white p-4; }
+  .dark .card { @apply bg-slate-800 border-slate-700; }
+  .chip { @apply inline-block rounded-full bg-brand-soft px-2 py-0.5 text-xs text-brand-dark; }
+  .dark .chip { @apply bg-slate-700 text-slate-200; }
+}

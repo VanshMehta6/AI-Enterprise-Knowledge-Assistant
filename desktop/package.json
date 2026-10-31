@@ -1,0 +1,52 @@
+{
+  "name": "ai-knowledge-assistant",
+  "version": "4.0.0",
+  "description": "AI Knowledge Assistant - local desktop app powered by Ollama",
+  "main": "main.js",
+  "productName": "AI Knowledge Assistant",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "keywords": [],
+  "author": "Project team",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^44.8.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "local.aiknowledgeassistant",
+    "productName": "AI Knowledge Assistant",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend-dist",
+        "to": "backend"
+      },
+      {
+        "from": "../frontend/dist",
+        "to": "frontend"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI Knowledge Assistant"
+    }
+  }
+}
